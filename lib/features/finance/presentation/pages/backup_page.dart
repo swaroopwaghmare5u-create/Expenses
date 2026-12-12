@@ -50,8 +50,8 @@ class _BackupAndCsvPageState extends State<BackupAndCsvPage> {
 
   Future<void> _restoreBackup() async {
     final picked = await FilePicker.pickFiles(type: FileType.any);
-    if (picked == null || picked.files.isEmpty || picked.files.first.path == null || !mounted) return;
-    final content = await File(picked.files.first.path!).readAsString();
+    if (picked.isEmpty || picked.first.path == null || !mounted) return;
+    final content = await File(picked.first.path!).readAsString();
     if (!mounted) return;
     final res = await context.read<AppCubit>().repo.restoreJsonBackup(
           content,
@@ -83,8 +83,8 @@ class _BackupAndCsvPageState extends State<BackupAndCsvPage> {
     final cubit = context.read<AppCubit>();
     if (cubit.state.accounts.isEmpty || cubit.state.categories.isEmpty) return;
     final picked = await FilePicker.pickFiles(type: FileType.custom, allowedExtensions: ['csv']);
-    if (picked == null || picked.files.isEmpty || picked.files.first.path == null || !mounted) return;
-    final raw = await File(picked.files.first.path!).readAsString();
+    if (picked.isEmpty || picked.first.path == null || !mounted) return;
+    final raw = await File(picked.first.path!).readAsString();
     final rows = CsvSmartMapper.parseRaw(raw);
     if (rows.length < 2 || !mounted) return;
 
