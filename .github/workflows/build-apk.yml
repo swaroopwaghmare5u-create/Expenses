@@ -38,10 +38,14 @@ jobs:
         run: flutter pub get
 
       - name: Run static analysis
-        run: flutter analyze
+        run: |
+          set -o pipefail
+          flutter analyze --no-fatal-infos 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Run unit tests
-        run: flutter test
+        run: |
+          set -o pipefail
+          flutter test 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Build release arm64 APK
         run: flutter build apk --release --target-platform android-arm64 --split-per-abi

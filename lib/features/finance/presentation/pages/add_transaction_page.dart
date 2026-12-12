@@ -103,7 +103,7 @@ class _AddTransactionPageState extends State<AddTransactionPage> {
     if (raw.isEmpty) return;
     try {
       final exp = Parser().parse(raw);
-      final val = exp.evaluate(EvaluationType.REAL, ContextModel()) as double;
+      final val = (exp.evaluate(EvaluationType.REAL, ContextModel()) as num).toDouble();
       if (!val.isNaN && !val.isInfinite) {
         setState(() => _amountCtrl.text = val.toStringAsFixed(2));
       }

@@ -128,7 +128,7 @@ class NlTransactionParser {
       if (direct != null) return direct;
       final Parser p = Parser();
       final Expression exp = p.parse(raw);
-      final double evaluated = exp.evaluate(EvaluationType.REAL, ContextModel()) as double;
+      final double evaluated = (exp.evaluate(EvaluationType.REAL, ContextModel()) as num).toDouble();
       if (evaluated.isNaN || evaluated.isInfinite) return null;
       return double.parse(evaluated.toStringAsFixed(2));
     } catch (_) {
