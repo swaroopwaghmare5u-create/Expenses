@@ -61,6 +61,9 @@ jobs:
             echo '```' >> "$GITHUB_STEP_SUMMARY"
             tail -n 120 /tmp/build_apk.log >> "$GITHUB_STEP_SUMMARY"
             echo '```' >> "$GITHUB_STEP_SUMMARY"
+            tail -n 25 /tmp/build_apk.log | while IFS= read -r line; do
+              [ -n "$line" ] && echo "::error::$line"
+            done
           fi
 
       - name: Upload APK artifact for phone download
