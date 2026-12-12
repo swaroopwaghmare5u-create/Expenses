@@ -1,0 +1,13 @@
+name: paisa_theme
+description: Lightweight Material 3 & True AMOLED Black design system for Paisa Lite.
+version: 1.0.0
+publish_to: "none"
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  dynamic_color: ^1.7.0

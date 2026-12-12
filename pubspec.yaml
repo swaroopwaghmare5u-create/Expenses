@@ -1,0 +1,57 @@
+name: paisa_lite
+description: Ultra-lightweight, zero-telemetry, zero-paywall personal finance & daily expense manager optimized for 90Hz AMOLED Android devices.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  paisa_theme:
+    path: packages/paisa_theme
+
+  # State Management & DI (Zero codegen, fast startup)
+  flutter_bloc: ^8.1.6
+  equatable: ^2.0.5
+  get_it: ^8.0.2
+  dartz: ^0.10.1
+
+  # Routing
+  go_router: ^14.6.2
+
+  # Local Persistence (Lightweight native SQLite WAL, zero background services)
+  sqflite: ^2.4.1
+  path: ^1.9.0
+  path_provider: ^2.1.5
+
+  # Utilities & Parsers
+  intl: ^0.19.0
+  petitparser: ^6.0.2
+  math_expressions: ^2.6.0
+  csv: ^6.0.0
+  crypto: ^3.0.6
+  uuid: ^4.5.1
+
+  # Platform Features (Strictly on-demand, zero battery drain)
+  local_auth: ^2.3.0
+  flutter_local_notifications: ^18.0.1
+  timezone: ^0.9.4
+  file_picker: ^8.1.4
+  image_picker: ^1.1.2
+  share_plus: ^10.1.2
+  dynamic_color: ^1.7.0
+  pdf: ^3.11.1
+  printing: ^5.13.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
