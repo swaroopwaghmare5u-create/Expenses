@@ -48,7 +48,18 @@ jobs:
           flutter test 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Build release arm64 APK
-        run: flutter build apk --release --target-platform android-arm64 --split-per-abi
+        run: |
+          set -o pipefail
+          flutter build apk --release --target-platform android-arm64 --split-per-abi 2>&1 | tee /tmp/build_apk.log
+
+      - name: Publish build failure tail to summary
+        if: failure()
+        run: |
+          if [ -f /tmp/build_apk.log ]; then
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+            tail -n 120 /tmp/build_apk.log >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Upload APK artifact for phone download
         uses: actions/upload-artifact@v4
