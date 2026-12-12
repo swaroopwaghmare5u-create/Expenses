@@ -57,14 +57,21 @@ jobs:
       - name: Publish build failure tail to summary
         if: failure()
         run: |
-          if [ -f /tmp/build_apk.log ]; then
-            echo '```' >> "$GITHUB_STEP_SUMMARY"
-            tail -n 120 /tmp/build_apk.log >> "$GITHUB_STEP_SUMMARY"
-            echo '```' >> "$GITHUB_STEP_SUMMARY"
-            tail -n 25 /tmp/build_apk.log | while IFS= read -r line; do
-              [ -n "$line" ] && echo "::error::$line"
-            done
-          fi
+          python3 - <<'EOF'
+          from pathlib import Path
+          lines = []
+          log = Path("/tmp/build_apk.log")
+          if log.exists():
+              lines = log.read_text(encoding="utf-8", errors="replace").splitlines()[-80:]
+          gwp = Path("android/gradle/wrapper/gradle-wrapper.properties")
+          if gwp.exists():
+              lines.append("--- gradle-wrapper.properties ---")
+              lines.extend(gwp.read_text(encoding="utf-8", errors="replace").splitlines())
+          for i in range(0, len(lines), 25):
+              chunk = "\n".join(lines[i:i+25])
+              esc = chunk.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+              print(f"::error::{esc}")
+          EOF
 
       - name: Upload APK artifact for phone download
         uses: actions/upload-artifact@v4
