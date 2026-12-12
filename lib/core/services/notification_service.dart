@@ -15,7 +15,7 @@ class NotificationService {
         AndroidInitializationSettings('@mipmap/ic_launcher');
     const InitializationSettings initSettings =
         InitializationSettings(android: androidInit);
-    await _plugin.initialize(initSettings);
+    await _plugin.initialize(settings: initSettings);
     _initialized = true;
   }
 
@@ -33,10 +33,10 @@ class NotificationService {
       priority: Priority.high,
     );
     await _plugin.show(
-      id,
-      'Budget Alert: $budgetName',
-      'You have used ${spentPct.toStringAsFixed(0)}% of this budget period.',
-      const NotificationDetails(android: details),
+      id: id,
+      title: 'Budget Alert: $budgetName',
+      body: 'You have used ${spentPct.toStringAsFixed(0)}% of this budget period.',
+      notificationDetails: const NotificationDetails(android: details),
     );
   }
 
@@ -61,14 +61,12 @@ class NotificationService {
     );
 
     await _plugin.zonedSchedule(
-      9001,
-      'Daily Paisa Summary',
-      summaryBody,
-      scheduled,
-      const NotificationDetails(android: details),
+      id: 9001,
+      title: 'Daily Paisa Summary',
+      body: summaryBody,
+      scheduledDate: scheduled,
+      notificationDetails: const NotificationDetails(android: details),
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-      uiLocalNotificationDateInterpretation:
-          UILocalNotificationDateInterpretation.absoluteTime,
       matchDateTimeComponents: DateTimeComponents.time,
     );
   }
@@ -90,20 +88,18 @@ class NotificationService {
     );
 
     await _plugin.zonedSchedule(
-      id,
-      'Due Reminder: $title',
-      'Tap to review and log this scheduled payment.',
-      target,
-      const NotificationDetails(android: details),
+      id: id,
+      title: 'Due Reminder: $title',
+      body: 'Tap to review and log this scheduled payment.',
+      scheduledDate: target,
+      notificationDetails: const NotificationDetails(android: details),
       androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-      uiLocalNotificationDateInterpretation:
-          UILocalNotificationDateInterpretation.absoluteTime,
     );
   }
 
   Future<void> cancelNotification(int id) async {
     if (!_initialized) return;
-    await _plugin.cancel(id);
+    await _plugin.cancel(id: id);
   }
 
   Future<void> cancelAll() async {

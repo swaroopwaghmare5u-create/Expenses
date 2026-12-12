@@ -59,7 +59,6 @@ class _PaisaLiteRootState extends State<PaisaLiteRoot> {
       final auth = LocalAuthentication();
       final ok = await auth.authenticate(
         localizedReason: 'Unlock Paisa Lite',
-        options: const AuthenticationOptions(stickyAuth: true),
       );
       if (mounted) {
         setState(() {

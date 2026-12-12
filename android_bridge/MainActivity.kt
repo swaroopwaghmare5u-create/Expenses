@@ -27,7 +27,7 @@ class MainActivity : FlutterFragmentActivity() {
         )
         val filter = IntentFilter(BankNotificationListener.ACTION_BANK_ALERT)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            registerReceiver(alertReceiver, filter, RECEIVER_NOT_EXPORTED)
+            registerReceiver(alertReceiver, filter, Context.RECEIVER_NOT_EXPORTED)
         } else {
             registerReceiver(alertReceiver, filter)
         }

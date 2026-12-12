@@ -10,4 +10,4 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  dynamic_color: ^1.7.0
+  dynamic_color: ^2.1.0

@@ -41,15 +41,17 @@ class _BackupAndCsvPageState extends State<BackupAndCsvPage> {
         final dir = await getTemporaryDirectory();
         final file = File(p.join(dir.path, 'paisa_lite_backup_${DateTime.now().millisecondsSinceEpoch}.json'));
         await file.writeAsString(payload);
-        await Share.shareXFiles([XFile(file.path)], text: 'Paisa Lite Backup');
+        await SharePlus.instance.share(
+          ShareParams(files: [XFile(file.path)], text: 'Paisa Lite Backup'),
+        );
       },
     );
   }
 
   Future<void> _restoreBackup() async {
-    final picked = await FilePicker.platform.pickFiles(type: FileType.any);
-    if (picked == null || picked.files.single.path == null || !mounted) return;
-    final content = await File(picked.files.single.path!).readAsString();
+    final picked = await FilePicker.pickFiles(type: FileType.any);
+    if (picked.isEmpty || picked.first.path == null || !mounted) return;
+    final content = await File(picked.first.path!).readAsString();
     if (!mounted) return;
     final res = await context.read<AppCubit>().repo.restoreJsonBackup(
           content,
@@ -70,7 +72,9 @@ class _BackupAndCsvPageState extends State<BackupAndCsvPage> {
         final dir = await getTemporaryDirectory();
         final file = File(p.join(dir.path, 'paisa_transactions.csv'));
         await file.writeAsString(csvText);
-        await Share.shareXFiles([XFile(file.path)], text: 'Transactions CSV');
+        await SharePlus.instance.share(
+          ShareParams(files: [XFile(file.path)], text: 'Transactions CSV'),
+        );
       },
     );
   }
@@ -78,9 +82,9 @@ class _BackupAndCsvPageState extends State<BackupAndCsvPage> {
   Future<void> _smartCsvImport() async {
     final cubit = context.read<AppCubit>();
     if (cubit.state.accounts.isEmpty || cubit.state.categories.isEmpty) return;
-    final picked = await FilePicker.platform.pickFiles(type: FileType.custom, allowedExtensions: ['csv']);
-    if (picked == null || picked.files.single.path == null || !mounted) return;
-    final raw = await File(picked.files.single.path!).readAsString();
+    final picked = await FilePicker.pickFiles(type: FileType.custom, allowedExtensions: ['csv']);
+    if (picked.isEmpty || picked.first.path == null || !mounted) return;
+    final raw = await File(picked.first.path!).readAsString();
     final rows = CsvSmartMapper.parseRaw(raw);
     if (rows.length < 2 || !mounted) return;
 

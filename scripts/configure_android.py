@@ -60,7 +60,7 @@ def patch_gradle() -> None:
                 1,
             )
             t += '\ndependencies {\n    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")\n}\n'
-        t = t.replace("minSdk = flutter.minSdkVersion", "minSdk = 23")
+        t = t.replace("minSdk = flutter.minSdkVersion", "minSdk = 24")
         kts.write_text(t, encoding="utf-8")
     elif groovy.exists():
         t = groovy.read_text(encoding="utf-8")
@@ -71,8 +71,8 @@ def patch_gradle() -> None:
                 1,
             )
             t += '\ndependencies {\n    coreLibraryDesugaring "com.android.tools:desugar_jdk_libs:2.1.4"\n}\n'
-        t = t.replace("minSdk = flutter.minSdkVersion", "minSdk = 23")
-        t = t.replace("minSdkVersion flutter.minSdkVersion", "minSdkVersion 23")
+        t = t.replace("minSdk = flutter.minSdkVersion", "minSdk = 24")
+        t = t.replace("minSdkVersion flutter.minSdkVersion", "minSdkVersion 24")
         groovy.write_text(t, encoding="utf-8")
 
 
