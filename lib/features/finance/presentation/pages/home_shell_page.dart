@@ -318,12 +318,12 @@ class _SummaryHomeTabState extends State<SummaryHomeTab> {
                       title: 'Recent Activity',
                       padding: const EdgeInsets.fromLTRB(2, 18, 2, 8),
                       trailing: TextButton(
-                        onPressed: () => navigationShell.goBranch(1),
+                        onPressed: () => context.go('/activity'),
                         child: const Text('See all'),
                       ),
                     ),
                     if (state.transactions.isEmpty)
-                      PaisaEmptyWidget(
+                      const PaisaEmptyWidget(
                         icon: Icons.receipt_long_rounded,
                         title: 'No transactions yet',
                         subtitle: 'Use Quick Add above or tap + Add to log your first expense.',

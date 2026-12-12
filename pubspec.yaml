@@ -30,7 +30,7 @@ dependencies:
   path_provider: ^2.1.5
 
   # Utilities & Parsers
-  intl: ^0.19.0
+  intl: any
   petitparser: ^6.0.2
   math_expressions: ^2.6.0
   csv: ^6.0.0
