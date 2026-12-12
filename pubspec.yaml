@@ -32,8 +32,7 @@ dependencies:
 
   # Utilities & Parsers
   intl: any
-  petitparser: ^6.0.2
-  math_expressions: ^2.6.0
+  math_expressions: ^3.1.0
   csv: ^6.0.0
   crypto: ^3.0.6
   uuid: ^4.5.1
