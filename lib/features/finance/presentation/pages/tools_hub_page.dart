@@ -29,19 +29,19 @@ class ToolsHubTab extends StatelessWidget {
         icon: Icons.groups_rounded,
         route: '/splits-people',
       ),
-      _ToolEntry(
+      const _ToolEntry(
         title: 'Analytics & PDF Reports',
         subtitle: 'Isolate-fast charts, category split & PDF export',
         icon: Icons.insights_rounded,
         route: '/analytics',
       ),
-      _ToolEntry(
+      const _ToolEntry(
         title: 'Backup & Smart CSV',
         subtitle: 'Encrypted JSON backup & bank CSV column mapper',
         icon: Icons.shield_outlined,
         route: '/backup',
       ),
-      _ToolEntry(
+      const _ToolEntry(
         title: 'Settings & AMOLED',
         subtitle: 'True black theme, profiles, biometrics & 0-tracking',
         icon: Icons.tune_rounded,

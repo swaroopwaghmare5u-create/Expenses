@@ -88,8 +88,8 @@ class _BackupAndCsvPageState extends State<BackupAndCsvPage> {
     int titleCol = 1;
     int amtCol = 2;
     bool skipDups = true;
-    int acctId = cubit.state.accounts.first.id!;
-    int catId = cubit.state.categories.first.id!;
+    final int acctId = cubit.state.accounts.first.id!;
+    final int catId = cubit.state.categories.first.id!;
 
     final ok = await showDialog<bool>(
       context: context,

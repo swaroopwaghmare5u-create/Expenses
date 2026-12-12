@@ -102,7 +102,7 @@ class _DraftsAndRulesPageState extends State<DraftsAndRulesPage> {
     final titleCtrl = TextEditingController();
     final amtCtrl = TextEditingController();
     int acctId = cubit.state.accounts.first.id!;
-    int? catId = cubit.state.categories.firstOrNull?.id;
+    final int? catId = cubit.state.categories.firstOrNull?.id;
 
     final ok = await showDialog<bool>(
       context: context,
