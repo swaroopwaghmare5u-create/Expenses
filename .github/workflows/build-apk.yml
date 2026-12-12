@@ -35,7 +35,9 @@ jobs:
         run: python3 scripts/configure_android.py
 
       - name: Install Dart dependencies
-        run: flutter pub get
+        run: |
+          set -o pipefail
+          flutter pub get 2>&1 | tee /tmp/build_apk.log
 
       - name: Run static analysis
         run: |
