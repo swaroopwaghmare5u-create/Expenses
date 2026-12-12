@@ -18,6 +18,7 @@ dependencies:
   # State Management & DI (Zero codegen, fast startup)
   flutter_bloc: ^8.1.6
   equatable: ^2.0.5
+  collection: any
   get_it: ^8.0.2
   dartz: ^0.10.1
 

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:isolate';
 
+import 'package:collection/collection.dart';
 import 'package:csv/csv.dart';
 import 'package:dartz/dartz.dart';
 import 'package:paisa_lite/core/enum/enums.dart';
@@ -755,7 +756,9 @@ class SqliteFinanceRepository implements FinanceRepository {
       accountId: r.accountId,
       categoryId: r.categoryId,
     ));
-    return res.fold(Left.new, (txId) async {
+    return res.fold<Future<Either<Failure, int>>>(
+      (f) async => Left(f),
+      (txId) async {
       final DateTime nextDue = r.period.nextOccurrence(r.nextDueDate);
       await db.update(
         'recurring_items',
@@ -1266,7 +1269,9 @@ class SqliteFinanceRepository implements FinanceRepository {
           : ReimbursementStatus.none,
     ));
 
-    return res.fold(Left.new, (txId) async {
+    return res.fold<Future<Either<Failure, int>>>(
+      (f) async => Left(f),
+      (txId) async {
       await db.update(
         'draft_transactions',
         {'status': 'confirmed'},

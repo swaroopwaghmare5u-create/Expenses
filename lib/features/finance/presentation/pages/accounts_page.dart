@@ -17,7 +17,7 @@ class AccountsPage extends StatelessWidget {
     final limitCtrl = TextEditingController();
     final dueDayCtrl = TextEditingController();
     AccountType type = AccountType.bank;
-    String currency = 'INR';
+    const String currency = 'INR';
     final cubit = context.read<AppCubit>();
 
     final ok = await showDialog<bool>(

@@ -37,10 +37,11 @@ jobs:
       - name: Install Dart dependencies
         run: flutter pub get
 
-      - name: Run static analysis & unit tests
-        run: |
-          flutter analyze
-          flutter test
+      - name: Run static analysis
+        run: flutter analyze
+
+      - name: Run unit tests
+        run: flutter test
 
       - name: Build release arm64 APK
         run: flutter build apk --release --target-platform android-arm64 --split-per-abi
